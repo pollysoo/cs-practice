@@ -9,7 +9,7 @@ def count_by_extension(paths: list[str]) -> dict[str, int]:
 def deepest_path(paths: list[str]) -> str:
     if not paths:
         return ""
-    return min(paths, key=lambda p: (-p.count("/"), p))
+    return min(paths, key=lambda p: (-p.count('/'), p))
 
 
 def human_size(n_bytes: int) -> str:
