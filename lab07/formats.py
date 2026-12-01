@@ -36,7 +36,7 @@ def _parse_scalar(value: str):
     return value
 
 
-def parse_settings(lines: list[str]) -> dict
+def parse_settings(lines: list[str]) -> dict:
     result = {}
     current_list_key = None
 
@@ -68,7 +68,6 @@ def parse_settings(lines: list[str]) -> dict
 
 
 def merge_by_key(rows: list[dict], extra: dict, key: str = "id") -> list[dict]:
-
     merged = []
     for row in rows:
         row_key = str(row.get(key, ""))
@@ -79,4 +78,5 @@ def merge_by_key(rows: list[dict], extra: dict, key: str = "id") -> list[dict]:
 
 
 def records_to_json(records: list[dict]) -> str:
+    """Список словарей → JSON: отступ 2, ключи по алфавиту, кириллица как есть."""
     return json.dumps(records, ensure_ascii=False, indent=2, sort_keys=True)
